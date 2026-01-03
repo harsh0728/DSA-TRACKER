@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Progress Tracker - 3 Month FAANG Prep</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        
+        .controls {
+            padding: 30px;
+            background: white;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            margin-left: 10px;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+        
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+        
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+        
+        .status-solved {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .status-stuck {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        
+        .action-btn {
+            padding: 5px 12px;
+            margin: 0 3px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: opacity 0.2s;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-edit {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .export-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 DSA Progress Tracker</h1>
+            <p>Your 3-Month Journey to FAANG: November - January 2025</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Solved</div>
+                <div class="stat-number" id="totalSolved">0</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressTotal"></div>
+                </div>
+                <small>Goal: 360</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Easy Problems</div>
+                <div class="stat-number" id="easySolved">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Medium Problems</div>
+                <div class="stat-number" id="mediumSolved">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Hard Problems</div>
+                <div class="stat-number" id="hardSolved">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Current Streak</div>
+                <div class="stat-number" id="currentStreak">0</div>
+                <small>days</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Needs Revision</div>
+                <div class="stat-number" id="needsRevision">0</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h2 style="margin-bottom: 20px; color: #333;">➕ Add New Problem</h2>
+            <form id="problemForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Problem Name *</label>
+                        <input type="text" id="problemName" required placeholder="e.g., Two Sum">
+                    </div>
+                    <div class="form-group">
+                        <label>Platform *</label>
+                        <select id="platform" required>
+                            <option value="">Select Platform</option>
+                            <option value="LeetCode">LeetCode</option>
+                            <option value="GFG">GeeksforGeeks</option>
+                            <option value="Striver">Striver's Sheet</option>
+                            <option value="InterviewBit">InterviewBit</option>
+                            <option value="Codeforces">Codeforces</option>
+                            <option value="HackerRank">HackerRank</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Problem Link</label>
+                        <input type="url" id="problemLink" placeholder="https://leetcode.com/...">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Difficulty *</label>
+                        <select id="difficulty" required>
+                            <option value="">Select Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Topic/Tag *</label>
+                        <select id="topic" required>
+                            <option value="">Select Topic</option>
+                            <option value="Array">Array</option>
+                            <option value="String">String</option>
+                            <option value="Linked List">Linked List</option>
+                            <option value="Stack">Stack</option>
+                            <option value="Queue">Queue</option>
+                            <option value="Tree">Tree</option>
+                            <option value="Graph">Graph</option>
+                            <option value="Dynamic Programming">Dynamic Programming</option>
+                            <option value="Recursion">Recursion</option>
+                            <option value="Backtracking">Backtracking</option>
+                            <option value="Greedy">Greedy</option>
+                            <option value="Binary Search">Binary Search</option>
+                            <option value="Two Pointers">Two Pointers</option>
+                            <option value="Sliding Window">Sliding Window</option>
+                            <option value="Heap">Heap</option>
+                            <option value="HashMap">HashMap</option>
+                            <option value="Bit Manipulation">Bit Manipulation</option>
+                            <option value="Math">Math</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Solved">✓ Solved</option>
+                            <option value="Stuck">✗ Stuck (Need to study)</option>
+                            <option value="Revision Due">⟳ Revision Due</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Time Taken (min)</label>
+                        <input type="number" id="timeTaken" placeholder="e.g., 35">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Approach Used</label>
+                        <input type="text" id="approach" placeholder="e.g., HashMap, Two Pointers">
+                    </div>
+                    <div class="form-group">
+                        <label>Time Complexity</label>
+                        <input type="text" id="timeComplexity" placeholder="e.g., O(n)">
+                    </div>
+                    <div class="form-group">
+                        <label>Space Complexity</label>
+                        <input type="text" id="spaceComplexity" placeholder="e.g., O(1)">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Solved</label>
+                        <input type="date" id="dateSolved">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Key Learnings / Notes</label>
+                        <textarea id="notes" placeholder="What did you learn? What pattern? What mistakes?"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Company Tags (comma separated)</label>
+                        <input type="text" id="companyTags" placeholder="e.g., Amazon, Google, Microsoft">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Add Problem</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            </form>
+        </div>
+        
+        <div class="table-container">
+            <h2 style="margin-bottom: 20px; color: #333;">📊 Problems Tracker</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterProblems('all')">All</button>
+                <button class="filter-btn" onclick="filterProblems('Solved')">Solved</button>
+                <button class="filter-btn" onclick="filterProblems('Stuck')">Stuck</button>
+                <button class="filter-btn" onclick="filterProblems('Revision Due')">Revision Due</button>
+                <button class="filter-btn" onclick="filterProblems('Easy')">Easy</button>
+                <button class="filter-btn" onclick="filterProblems('Medium')">Medium</button>
+                <button class="filter-btn" onclick="filterProblems('Hard')">Hard</button>
+            </div>
+            
+            <div id="tableWrapper">
+                <table id="problemsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problem Name</th>
+                            <th>Platform</th>
+                            <th>Difficulty</th>
+                            <th>Topic</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                            <th>Approach</th>
+                            <th>Complexity</th>
+                            <th>Date</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problemsBody">
+                    </tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <h3>No problems added yet!</h3>
+                    <p>Start tracking your DSA journey by adding your first problem above.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <button class="btn" onclick="exportToCSV()">📥 Export to CSV</button>
+            <button class="btn btn-secondary" onclick="clearAllData()">🗑️ Clear All Data</button>
+        </div>
+    </div>
+    
+    <script>
+        let problems = [];
+        let editingId = null;
+        let currentFilter = 'all';
+
+        const API_BASE = "/problems";
+
+        window.addEventListener('load', () => {
+            fetchProblems();
+            setTodayDate();
+        });
+
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateSolved').value = today;
+        }
+
+        async function fetchProblems() {
+            try {
+                const res = await fetch(API_BASE);
+                problems = await res.json();
+                renderProblems();
+                updateStats();
+            } catch (err) {
+                console.error("Error fetching problems:", err);
+            }
+        }
+
+        document.getElementById('problemForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Capitalized fields as per DB
+            const problem = {
+                Name: document.getElementById('problemName').value,
+                Platform: document.getElementById('platform').value,
+                Link: document.getElementById('problemLink').value,
+                Difficulty: document.getElementById('difficulty').value,
+                Topic: document.getElementById('topic').value,
+                Status: document.getElementById('status').value,
+                Time: document.getElementById('timeTaken').value || '-',
+                Approach: document.getElementById('approach').value || '-',
+                TimeComplexity: document.getElementById('timeComplexity').value || '-',
+                SpaceComplexity: document.getElementById('spaceComplexity').value || '-',
+                Date: document.getElementById('dateSolved').value,
+                Notes: document.getElementById('notes').value || '-',
+                CompanyTags: document.getElementById('companyTags').value || '-',
+                Timestamp: Date.now()
+            };
+
+            if (editingId) {
+                await fetch(`${API_BASE}/${editingId}`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(problem)
+                });
+                editingId = null;
+            } else {
+                await fetch(API_BASE, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(problem)
+                });
+            }
+
+            await fetchProblems();
+            resetForm();
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function renderProblems() {
+            const tbody = document.getElementById('problemsBody');
+            const emptyState = document.getElementById('emptyState');
+
+            let filtered = problems;
+
+            if (currentFilter !== 'all') {
+                filtered = problems.filter(p =>
+                    p.Status.includes(currentFilter) || p.Difficulty === currentFilter
+                );
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            tbody.innerHTML = filtered.map((p, index) => {
+                const diffClass = `difficulty-${p?.Difficulty.toLowerCase()}`;
+                const statusClass =
+                    p?.Status.includes('Solved') ? 'status-solved' :
+                    p?.Status.includes('Stuck') ? 'status-stuck' :
+                    'status-pending';
+
+                const linkHTML = p?.Link
+                    ? `<a href="${p.Link}" target="_blank" style="color:#667eea;">🔗 ${p.Name}</a>`
+                    : p.Name;
+
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${linkHTML}</strong></td>
+                        <td>${p.Platform}</td>
+                        <td><span class="${diffClass}">${p.Difficulty}</span></td>
+                        <td>${p.Topic}</td>
+                        <td class="${statusClass}">${p.Status}</td>
+                        <td>${p.Time} min</td>
+                        <td>${p.Approach}</td>
+                        <td><small>${p.TimeComplexity} / ${p.SpaceComplexity}</small></td>
+                        <td>${formatDate(p.Date)}</td>
+                        <td><small>${p.Notes.substring(0, 50)}${p.Notes.length > 50 ? '...' : ''}</small></td>
+                        <td>
+                            <button class="action-btn btn-edit" onclick="editProblem('${p._id}')">Edit</button>
+                            <button class="action-btn btn-delete" onclick="deleteProblem('${p._id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return "-";
+            return new Date(dateString).toISOString().split("T")[0];
+        }
+
+        function updateStats() {
+            const solved = problems.filter(p => p.Status.includes('Solved')).length;
+            const easy = problems.filter(p => p.Difficulty === 'Easy' && p.Status.includes('Solved')).length;
+            const medium = problems.filter(p => p.Difficulty === 'Medium' && p.Status.includes('Solved')).length;
+            const hard = problems.filter(p => p.Difficulty === 'Hard' && p.Status.includes('Solved')).length;
+            const revision = problems.filter(p => p.Status.includes('Revision')).length;
+
+            document.getElementById('totalSolved').textContent = solved;
+            document.getElementById('easySolved').textContent = easy;
+            document.getElementById('mediumSolved').textContent = medium;
+            document.getElementById('hardSolved').textContent = hard;
+            document.getElementById('needsRevision').textContent = revision;
+
+            const progress = (solved / 360) * 100;
+            document.getElementById('progressTotal').style.width = progress + '%';
+
+            const dates = problems
+                .filter(p => p.Status.includes('Solved') && p.Date)
+                .map(p => p.Date)
+                .sort()
+                .reverse();
+
+            let streak = 0;
+            let currentDate = new Date().toISOString().split('T')[0];
+
+            for (let d of dates) {
+                if (d === currentDate || isYesterday(d, currentDate)) {
+                    streak++;
+                    currentDate = d;
+                } else break;
+            }
+
+            document.getElementById('currentStreak').textContent = streak;
+        }
+
+        function isYesterday(date1, date2) {
+            const d1 = new Date(date1);
+            const d2 = new Date(date2);
+            return (d2 - d1) / (1000 * 60 * 60 * 24) === 1;
+        }
+
+        async function editProblem(id) {
+            const p = problems.find(x => x._id === id);
+            editingId = id;
+
+            document.getElementById('problemName').value = p.Name;
+            document.getElementById('platform').value = p.Platform;
+            document.getElementById('problemLink').value = p.Link;
+            document.getElementById('difficulty').value = p.Difficulty;
+            document.getElementById('topic').value = p.Topic;
+            document.getElementById('status').value = p.Status;
+            document.getElementById('timeTaken').value = p.Time !== '-' ? p.Time : '';
+            document.getElementById('approach').value = p.Approach !== '-' ? p.Approach : '';
+            document.getElementById('timeComplexity').value = p.TimeComplexity !== '-' ? p.TimeComplexity : '';
+            document.getElementById('spaceComplexity').value = p.SpaceComplexity !== '-' ? p.SpaceComplexity : '';
+            document.getElementById('dateSolved').value = p.Date;
+            document.getElementById('notes').value = p.Notes !== '-' ? p.Notes : '';
+            document.getElementById('companyTags').value = p.CompanyTags !== '-' ? p.CompanyTags : '';
+
+            document.querySelector('.controls').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function deleteProblem(id) {
+            if (!confirm("Delete this problem?")) return;
+            await fetch(`${API_BASE}/${id}`, { method: "DELETE" });
+            await fetchProblems();
+        }
+
+        function resetForm() {
+            document.getElementById('problemForm').reset();
+            editingId = null;
+            setTodayDate();
+        }
+
+        function filterProblems(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProblems();
+        }
+
+        function exportToCSV() {
+            if (problems.length === 0) return alert("No data to export!");
+
+            const headers = [
+                'Problem Name', 'Platform', 'Link', 'Difficulty', 'Topic',
+                'Status', 'Time (min)', 'Approach', 'Time Complexity',
+                'Space Complexity', 'Date', 'Notes', 'Company Tags'
+            ];
+
+            const rows = problems.map(p => [
+                p.Name, p.Platform, p.Link, p.Difficulty, p.Topic, p.Status,
+                p.Time, p.Approach, p.TimeComplexity, p.SpaceComplexity,
+                p.Date, p.Notes, p.CompanyTags
+            ]);
+
+            let csv = headers.join(',') + '\n';
+            rows.forEach(r => csv += r.map(c => `"${c}"`).join(',') + '\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DSA_Progress_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+    </script>
+
+</body>
+</html>
